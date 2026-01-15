@@ -131,6 +131,32 @@ app.get("/api/v1/share/:shareLink",async(req,res)=>{
   }
 })
 
+//update end point
+
+
+app.patch("/api/v1/update/content",auth,async(req,res)=>{
+
+  //@ts-ignore
+     const userId=req.userId;
+     const contentId=req.body.contentId;
+     const link=req.body.link;
+     const type=req.body.type;
+     const title=req.body.title;
+     try{
+     await ContentModel.findOneAndUpdate({
+      _id:contentId,
+      userId,
+     },{$set:{
+      title,
+        link,
+        type
+     }})
+     return res.json({message:'content updated succesfully'})
+    }catch(e){
+      console.log(e);
+       return res.status(403).json({message:'ghode khul gye'})
+    }
+})
 
 app.listen(port);
 
