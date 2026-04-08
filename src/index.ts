@@ -99,7 +99,7 @@ app.post("/api/v1/share",auth,async(req,res)=>{
       _id:userId
     })
     
-    const link_share=`http://localhost:5173/share/${username?.userName}`
+    const link_share=`https://second-brain-frontend-pink.vercel.app/share/${username?.userName}`
     return res.json({link_share})
   }
   catch(e){
@@ -158,5 +158,16 @@ app.patch("/api/v1/update/content",auth,async(req,res)=>{
     }
 })
 
-app.listen(port);
+app.get("/hi", (req, res) => {
+  return res.json({ message: "backend is running fine" });
+});
+
+
+// ============================
+// 🚀 START SERVER
+// ============================
+
+app.listen(port, () => {
+  console.log(`server is running on port ${port}`);
+});
 
